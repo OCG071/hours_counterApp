@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "940446580910",
+    "project_id": "hourscounterapp",
+    "storage_bucket": "hourscounterapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:940446580910:android:2e1bdcf4d167874ab0ed3f",
+        "android_client_info": {
+          "package_name": "com.example.hours_counterapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA31DbTB_Tt5cEHNuP76GKet-dlb28lX4I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
