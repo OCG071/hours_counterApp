@@ -1,7 +1,10 @@
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:hours_counterapp/datasources/record_data_source.dart';
+import 'package:hours_counterapp/services/record_service.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 import 'package:flutter/material.dart';
+import '../models/recordmodel.dart';
 
 class Home extends StatefulWidget {
  
@@ -15,6 +18,7 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
 
+  RecordService recordService = RecordService();
 
   @override
   Widget build(BuildContext context) {
@@ -44,16 +48,43 @@ class _HomeState extends State<Home> {
           ],
         ),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            SfCalendar(
-              view: CalendarView.workWeek,
-            )
-          ],
-        ),
-      ),
+      body: StreamBuilder<List<Record>>(
+        stream: recordService.getRecords(widget.user.uid), 
+        builder: (context, snapshot) {
+          if(snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+          if(snapshot.hasError) {
+            print(snapshot);
+            return const Center(
+              child: Text('Error to load the data'),
+            );
+          }
+
+          final records = snapshot.data ?? [];
+
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: MediaQuery.sizeOf(context).height * 0.7,
+                  child: SfCalendar(
+                    view: CalendarView.month,
+                    viewHeaderHeight: 30,          
+                    dataSource: RecordDataSource(records) ,
+                    monthViewSettings: MonthViewSettings(
+                      appointmentDisplayMode: MonthAppointmentDisplayMode.indicator,
+                      showAgenda: true,
+                      ),
+                  ),
+                )
+              ],
+            ),
+          );
+      })
     );
   }
 }
