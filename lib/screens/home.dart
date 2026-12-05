@@ -19,6 +19,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
 
   RecordService recordService = RecordService();
+  DateTime selectedDate = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +58,6 @@ class _HomeState extends State<Home> {
             );
           }
           if(snapshot.hasError) {
-            print(snapshot);
             return const Center(
               child: Text('Error to load the data'),
             );
@@ -72,6 +72,11 @@ class _HomeState extends State<Home> {
                 SizedBox(
                   height: MediaQuery.sizeOf(context).height * 0.7,
                   child: SfCalendar(
+                    onTap: (CalendarTapDetails details) {
+                      if(details.targetElement == CalendarElement.calendarCell) {
+                        selectedDate = details.date!;
+                      }
+                    },
                     view: CalendarView.month,
                     viewHeaderHeight: 30,          
                     dataSource: RecordDataSource(records) ,
@@ -80,6 +85,16 @@ class _HomeState extends State<Home> {
                       showAgenda: true,
                       ),
                   ),
+                ),
+                FloatingActionButton(
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/add_shift', arguments: selectedDate);
+                  },
+                  shape: const CircleBorder(),
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  child: Icon(
+                    Icons.add),  
                 )
               ],
             ),
