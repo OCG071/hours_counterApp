@@ -25,7 +25,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Welcome ${widget.user.displayName ?? ""}'),
+        title: Text('Welcome'),
       ),
       drawer: Drawer(
         child: ListView(
